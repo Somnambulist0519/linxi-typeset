@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Toaster } from "react-hot-toast";
 import { Header } from "./components/Header/Header";
-import { FileSidebar } from "./components/Sidebar/FileSidebar";
 import { MarkdownEditor } from "./components/Editor/MarkdownEditor";
 import { MarkdownPreview } from "./components/Preview/MarkdownPreview";
 import { useFileSystem } from "./hooks/useFileSystem";
@@ -14,20 +13,9 @@ import "./App.css";
 
 import { useStorageContext } from "./storage/StorageContext";
 import { Loader2 } from "lucide-react";
-import { useHistoryStore } from "./store/historyStore";
-import { useFileStore } from "./store/fileStore";
 import { platform } from "./lib/platformAdapter";
+import { PromptGuidePanel } from "./components/PromptGuide/PromptGuidePanel";
 
-const HistoryPanel = lazy(() =>
-  import("./components/History/HistoryPanel").then((m) => ({
-    default: m.HistoryPanel,
-  })),
-);
-const HistoryManager = lazy(() =>
-  import("./components/History/HistoryManager").then((m) => ({
-    default: m.HistoryManager,
-  })),
-);
 const Welcome = lazy(() =>
   import("./components/Welcome/Welcome").then((m) => ({ default: m.Welcome })),
 );
@@ -57,9 +45,7 @@ interface ElectronUpdateAPI {
 
 function App() {
   const { workspacePath, saveFile } = useFileSystem({ enableEffects: true });
-  const { type: storageType, ready } = useStorageContext();
-  const historyLoading = useHistoryStore((state) => state.loading);
-  const fileLoading = useFileStore((state) => state.isLoading);
+  const { ready } = useStorageContext();
   const {
     isMobile: isMobileScreen,
     activeView,
@@ -100,7 +86,7 @@ function App() {
     const availableHandler = electron.update.onUpdateAvailable(
       (data: UpdateEventData) => {
         // 检查是否跳过了此版本（除非是强制检查）
-        const skippedVersion = localStorage.getItem("wemd-skipped-version");
+        const skippedVersion = localStorage.getItem("linxi-skipped-version");
         if (!data.force && skippedVersion === data.latestVersion) {
           return; // 用户之前选择跳过此版本
         }
@@ -138,7 +124,7 @@ function App() {
 
   const [showHistory, setShowHistory] = useState(() => {
     if (typeof window === "undefined") return true;
-    const saved = localStorage.getItem("wemd-show-history");
+    const saved = localStorage.getItem("linxi-show-history");
     return saved !== "false";
   });
   const [historyWidth, setHistoryWidth] = useState<string>(
@@ -147,7 +133,7 @@ function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("wemd-show-history", String(showHistory));
+      localStorage.setItem("linxi-show-history", String(showHistory));
     } catch {
       /* 忽略持久化错误 */
     }
@@ -207,7 +193,7 @@ function App() {
             }}
             onSkipVersion={() => {
               localStorage.setItem(
-                "wemd-skipped-version",
+                "linxi-skipped-version",
                 updateInfo.latestVersion,
               );
               setUpdateInfo(null);
@@ -215,12 +201,7 @@ function App() {
           />
         </Suspense>
       )}
-      {/* 只在存储上下文完全就绪且确认为 IndexedDB 模式时才渲染 HistoryManager */}
-      {!isElectron && ready && storageType === "indexeddb" && (
-        <Suspense fallback={null}>
-          <HistoryManager />
-        </Suspense>
-      )}
+      {/* 提示词引导面板常驻左侧，无额外副作用 */}
 
       <>
         <Toaster
@@ -242,7 +223,7 @@ function App() {
             },
             success: {
               iconTheme: {
-                primary: "#07c160",
+                primary: "#6366f1",
                 secondary: "#fff",
               },
               duration: 2000,
@@ -260,10 +241,10 @@ function App() {
         <button
           className={`history-toggle ${showHistory ? "" : "is-collapsed"}`}
           onClick={() => setShowHistory((prev) => !prev)}
-          aria-label={showHistory ? "隐藏列表" : "显示列表"}
+          aria-label={showHistory ? "隐藏排版助手" : "显示排版助手"}
         >
           <span className="sr-only">
-            {showHistory ? "隐藏列表" : "显示列表"}
+            {showHistory ? "隐藏排版助手" : "显示排版助手"}
           </span>
         </button>
         <main
@@ -276,21 +257,7 @@ function App() {
             aria-hidden={!showHistory}
           >
             <div className="history-pane__content">
-              {/* ready 后渲染，防止闪烁 */}
-              {ready &&
-                (isElectron || storageType === "filesystem" ? (
-                  <FileSidebar />
-                ) : (
-                  <Suspense
-                    fallback={
-                      <div className="workspace-loading">
-                        <Loader2 className="animate-spin" size={24} />
-                      </div>
-                    }
-                  >
-                    <HistoryPanel />
-                  </Suspense>
-                ))}
+              <PromptGuidePanel />
             </div>
           </div>
           <div
@@ -298,10 +265,7 @@ function App() {
             data-mobile-view={isMobile ? activeView : undefined}
           >
             <div className="editor-pane">
-              {/* 存储未就绪或文件/历史加载中显示 loading */}
-              {!ready ||
-              fileLoading ||
-              (historyLoading && !isElectron && storageType === "indexeddb") ? (
+              {!ready ? (
                 <div className="workspace-loading">
                   <Loader2 className="animate-spin" size={24} />
                   <p>正在加载文章</p>
@@ -311,9 +275,7 @@ function App() {
               )}
             </div>
             <div className="preview-pane">
-              {!ready ||
-              fileLoading ||
-              (historyLoading && !isElectron && storageType === "indexeddb") ? (
+              {!ready ? (
                 <div className="workspace-loading">
                   <Loader2 className="animate-spin" size={24} />
                   <p>正在加载文章</p>

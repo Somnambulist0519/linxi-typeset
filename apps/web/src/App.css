@@ -3,7 +3,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: var(--bg-page);
+  background: transparent;
 }
 
 .app-main {
@@ -18,12 +18,14 @@
   overflow: hidden;
   transition:
     padding 0.35s ease,
-    grid-template-columns 0.35s ease;
+    grid-template-columns 0.35s ease,
+    gap 0.35s ease;
   position: relative;
 }
 
-.app-main--no-history {
-  grid-template-columns: 1fr;
+/* 隐藏历史栏时取消列间距，让编辑/预览铺满整页 */
+.app-main[data-show-history="false"] {
+  gap: 0;
 }
 
 .history-pane {
@@ -82,6 +84,7 @@
 
 .editor-pane,
 .preview-pane {
+  position: relative;
   height: 100%;
   min-height: 0;
   border-radius: var(--radius-xl);
@@ -98,9 +101,8 @@
 
 .editor-pane:hover,
 .preview-pane:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-premium);
-  border-color: color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 35%, transparent);
 }
 
 @media (max-width: 1440px) {
@@ -111,7 +113,7 @@
 
 @media (max-width: 1280px) {
   .app-main {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: var(--history-width, 240px) minmax(0, 1fr);
   }
 }
 

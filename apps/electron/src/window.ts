@@ -30,7 +30,7 @@ export function createWindow({
     height: 800,
     minWidth: 1024,
     minHeight: 640,
-    title: "WeMD",
+    title: "林希的排版工具",
     icon: windowIcon,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
@@ -56,9 +56,9 @@ export function createWindow({
       ? "http://localhost:5173"
       : `file://${path.join(process.resourcesPath, "web-dist", "index.html")}`;
 
-  console.log("[WeMD] Loading URL:", startUrl);
-  console.log("[WeMD] isDev:", isDev);
-  console.log("[WeMD] resourcesPath:", process.resourcesPath);
+  console.log("[林希] Loading URL:", startUrl);
+  console.log("[林希] isDev:", isDev);
+  console.log("[林希] resourcesPath:", process.resourcesPath);
 
   mainWindow.loadURL(startUrl);
 
@@ -74,6 +74,6 @@ export function createWindow({
 }
 
 export function configureAppIdentity(): void {
-  app.setName("WeMD");
-  app.setAppUserModelId("com.wemd.app");
+  app.setName("林希的排版工具");
+  app.setAppUserModelId("com.linxi.typeset.app");
 }

@@ -416,7 +416,7 @@ const renderSvgToSvgBlob = (
     rect.setAttribute("y", String(viewBoxRect.y));
     rect.setAttribute("width", String(viewBoxRect.width));
     rect.setAttribute("height", String(viewBoxRect.height));
-    rect.setAttribute("class", "wemd-formula-bg");
+    rect.setAttribute("class", "linxi-formula-bg");
     rect.setAttribute("fill", backgroundColor);
     svgClone.insertBefore(rect, svgClone.firstChild);
   }
@@ -445,7 +445,7 @@ const uploadFormulaImage = async (
   const mimeType = format === "svg" ? "image/svg+xml" : "image/png";
   const file = new File(
     [blob],
-    `wemd-formula-${hashFormulaKey(key)}.${format}`,
+    `linxi-formula-${hashFormulaKey(key)}.${format}`,
     {
       type: mimeType,
     },

@@ -1,5 +1,5 @@
 export const auroraGlassTheme = `/* 极光玻璃风格 */
-#wemd {
+#linxi {
   padding: 5px 20px;
   max-width: 677px;
   margin: 0 auto;
@@ -11,7 +11,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 段落 - 增加呼吸感 */
-#wemd p {
+#linxi p {
   margin-top: 22px;
   margin-bottom: 22px;
   line-height: 1.9;
@@ -25,13 +25,13 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
  * 一级标题 - 渐变流光文字
  * 使用 background-clip 实现文字渐变
  */
-#wemd h1 {
+#linxi h1 {
   margin-top: 60px;
   margin-bottom: 50px;
   text-align: center;
 }
 
-#wemd h1 .content {
+#linxi h1 .content {
   font-size: 26px;
   font-weight: 800;
   display: inline-block;
@@ -48,8 +48,8 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   border-image: linear-gradient(135deg, #4158D0 0%, #C850C0 100%) 1;
 }
 
-#wemd h1 .prefix,
-#wemd h1 .suffix {
+#linxi h1 .prefix,
+#linxi h1 .suffix {
   display: none;
 }
 
@@ -57,13 +57,13 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
  * 二级标题 - 悬浮渐变按钮
  * 看起来像一个精致的 APP 图标或按钮
  */
-#wemd h2 {
+#linxi h2 {
   margin-top: 60px;
   margin-bottom: 30px;
   text-align: left;
 }
 
-#wemd h2 .content {
+#linxi h2 .content {
   display: inline-block;
   font-size: 18px;
   font-weight: 700;
@@ -79,20 +79,20 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   line-height: 1.2;
 }
 
-#wemd h2 .prefix,
-#wemd h2 .suffix {
+#linxi h2 .prefix,
+#linxi h2 .suffix {
   display: none;
 }
 
 /* 
  * 三级标题 - 渐变下划线
  */
-#wemd h3 {
+#linxi h3 {
   margin-top: 35px;
   margin-bottom: 15px;
 }
 
-#wemd h3 .content {
+#linxi h3 .content {
   font-size: 17px;
   font-weight: 700;
   color: #333;
@@ -108,21 +108,21 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   padding: 0 4px;
 }
 
-#wemd h3 .prefix,
-#wemd h3 .suffix {
+#linxi h3 .prefix,
+#linxi h3 .suffix {
   display: none;
 }
 
 /* 
  * 四级标题 - 极简圆点
  */
-#wemd h4 {
+#linxi h4 {
   margin-top: 24px;
   margin-bottom: 12px;
   text-align: left;
 }
 
-#wemd h4 .content {
+#linxi h4 .content {
   display: inline-block;
   font-size: 16px;
   font-weight: 700;
@@ -133,15 +133,15 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   line-height: 1.4;
 }
 
-#wemd h4 .prefix,
-#wemd h4 .suffix {
+#linxi h4 .prefix,
+#linxi h4 .suffix {
   display: none;
 }
 
 /* 
  * 列表 - 炫彩圆点
  */
-#wemd ul {
+#linxi ul {
   list-style-type: disc;
   padding-left: 20px;
   margin: 20px 0;
@@ -149,19 +149,19 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   /* 列表符号粉紫色 */
 }
 
-#wemd ul li {
+#linxi ul li {
   margin-bottom: 10px;
   line-height: 1.8;
 }
 
-#wemd li section {
+#linxi li section {
   color: #444;
   /* 正文深灰 */
   font-size: 16px;
 }
 
 /* 有序列表 - 渐变色数字 (通过颜色模拟) */
-#wemd ol {
+#linxi ol {
   list-style-type: decimal;
   padding-left: 20px;
   margin: 20px 0;
@@ -170,23 +170,23 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   font-weight: bold;
 }
 
-#wemd ul ul {
+#linxi ul ul {
   list-style-type: circle;
   color: #4158D0;
   margin-top: 8px;
 }
 
-#wemd ol ol {
+#linxi ol ol {
   list-style-type: lower-roman;
   color: #C850C0;
 }
 
-#wemd ol li {
+#linxi ol li {
   margin-bottom: 10px;
   line-height: 1.8;
 }
 
-#wemd ol li section {
+#linxi ol li section {
   color: #444;
   font-weight: normal;
   font-size: 16px;
@@ -196,9 +196,9 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
  * 引用 - 磨砂玻璃卡片
  * 白底 + 柔和彩色投影 + 细微边框
  */
-#wemd .multiquote-1,
-#wemd .multiquote-2,
-#wemd .multiquote-3 {
+#linxi .multiquote-1,
+#linxi .multiquote-2,
+#linxi .multiquote-3 {
   margin: 36px 0;
   padding: 24px;
   background-color: #fff;
@@ -211,9 +211,9 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   overflow: visible !important;
 }
 
-#wemd .multiquote-1 p,
-#wemd .multiquote-2 p,
-#wemd .multiquote-3 p {
+#linxi .multiquote-1 p,
+#linxi .multiquote-2 p,
+#linxi .multiquote-3 p {
   margin: 0;
   color: #555;
   font-size: 15px;
@@ -221,7 +221,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 链接 - 渐变虚线 */
-#wemd a {
+#linxi a {
   color: #C850C0;
   text-decoration: none;
   border-bottom: 1px dashed #C850C0;
@@ -233,7 +233,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
  * 加粗 - 渐变文字
  * 与 H1 呼应，非常高级
  */
-#wemd strong {
+#linxi strong {
   font-weight: 700;
   background-image: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
   -webkit-background-clip: text;
@@ -247,17 +247,17 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 斜体 */
-#wemd em {
+#linxi em {
   color: #C850C0;
   font-style: italic;
 }
 
-#wemd em strong {
+#linxi em strong {
   color: #C850C0;
 }
 
 /* 高亮 - 渐变背景 */
-#wemd mark {
+#linxi mark {
     background: linear-gradient(135deg, rgba(65, 88, 208, 0.15), rgba(200, 80, 192, 0.15));
     color: #4158D0;
     padding: 2px 4px;
@@ -265,14 +265,14 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 删除线 - 渐变色 */
-#wemd del {
+#linxi del {
     text-decoration: line-through;
     color: #999;
     text-decoration-color: #C850C0;
 }
 
 /* 分隔线 - 渐变光束 */
-#wemd hr {
+#linxi hr {
   margin: 60px auto;
   border: 0;
   height: 2px;
@@ -281,7 +281,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 图片 - 悬浮投影 */
-#wemd img {
+#linxi img {
   display: block;
   margin: 40px auto;
   width: 100%;
@@ -291,8 +291,8 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 行内代码 - 气泡风格 */
-#wemd p code,
-#wemd li code {
+#linxi p code,
+#linxi li code {
   color: #4158D0;
   background: #f0f2ff;
   border: 1px solid rgba(65, 88, 208, 0.1);
@@ -305,7 +305,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 
 /* 代码块 - 极简深色圆角 */
 /* 代码块 - 注意：不要设置 color，让语法高亮主题控制文字颜色 */
-#wemd pre code.hljs {
+#linxi pre code.hljs {
   display: block;
   padding: 20px;
   background: #282c34;
@@ -323,46 +323,46 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 优化深色背景下的语法高亮颜色 */
-#wemd pre code.hljs .hljs-comment,
-#wemd pre code.hljs .hljs-quote {
+#linxi pre code.hljs .hljs-comment,
+#linxi pre code.hljs .hljs-quote {
   color: #5c6370;
 }
 
-#wemd pre code.hljs .hljs-keyword,
-#wemd pre code.hljs .hljs-selector-tag {
+#linxi pre code.hljs .hljs-keyword,
+#linxi pre code.hljs .hljs-selector-tag {
   color: #c678dd;
   font-weight: bold;
 }
 
-#wemd pre code.hljs .hljs-string,
-#wemd pre code.hljs .hljs-doctag {
+#linxi pre code.hljs .hljs-string,
+#linxi pre code.hljs .hljs-doctag {
   color: #98c379;
 }
 
-#wemd pre code.hljs .hljs-number,
-#wemd pre code.hljs .hljs-literal {
+#linxi pre code.hljs .hljs-number,
+#linxi pre code.hljs .hljs-literal {
   color: #d19a66;
 }
 
-#wemd pre code.hljs .hljs-title,
-#wemd pre code.hljs .hljs-section {
+#linxi pre code.hljs .hljs-title,
+#linxi pre code.hljs .hljs-section {
   color: #61afef;
   font-weight: bold;
 }
 
-#wemd pre code.hljs .hljs-built_in,
-#wemd pre code.hljs .hljs-builtin-name {
+#linxi pre code.hljs .hljs-built_in,
+#linxi pre code.hljs .hljs-builtin-name {
   color: #e06c75;
 }
 
 /* 如果没有语法高亮，设置默认灰色 */
-#wemd pre code:not(.hljs) {
+#linxi pre code:not(.hljs) {
   color: #abb2bf;
   background: #282c34;
 }
 
 /* 表格 - 清新风格 */
-#wemd table {
+#linxi table {
   width: 100%;
   border-collapse: collapse;
   margin: 40px 0;
@@ -373,7 +373,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   border: 1px solid #f0f0f0;
 }
 
-#wemd table tr th {
+#linxi table tr th {
   background: #f4f6f9;
   color: #4158D0;
   font-weight: 700;
@@ -382,7 +382,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   text-align: left;
 }
 
-#wemd table tr td {
+#linxi table tr td {
   border: 1px solid #f0f0f0;
   padding: 12px 10px;
   color: #555;
@@ -390,12 +390,12 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
 }
 
 /* 脚注 */
-#wemd .footnote-word,
-#wemd .footnote-ref {
+#linxi .footnote-word,
+#linxi .footnote-ref {
   color: #4158D0;
 }
 
-#wemd .footnotes-sep {
+#linxi .footnotes-sep {
   border-top: 1px solid #eee;
   padding-top: 20px;
   margin-top: 60px;
@@ -404,7 +404,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   text-align: center;
 }
 
-#wemd .footnote-num {
+#linxi .footnote-num {
   font-weight: bold;
   color: #fff;
   background: #C850C0;
@@ -418,24 +418,24 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   margin-right: 4px;
 }
 
-#wemd .footnote-item p {
+#linxi .footnote-item p {
   color: #999;
   font-size: 12px;
   margin: 4px 0;
 }
 
 /* 公式 */
-#wemd .block-equation > svg {
+#linxi .block-equation > svg {
   max-width: 100% !important;
 }
 
-#wemd .inline-equation > svg {
+#linxi .inline-equation > svg {
   max-width: 100%;
   vertical-align: middle;
 }
 
 /* 提示块 - 极光玻璃风格 */
-#wemd .callout {
+#linxi .callout {
   margin: 30px 0;
   padding: 20px;
   background: rgba(255, 255, 255, 0.8);
@@ -446,7 +446,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   box-shadow: 0 8px 20px rgba(65, 88, 208, 0.1);
 }
 
-#wemd .callout-title {
+#linxi .callout-title {
   font-weight: 700;
   margin-bottom: 10px;
   background: linear-gradient(135deg, #4158D0, #C850C0);
@@ -456,32 +456,32 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   font-size: 16px;
 }
 
-#wemd .callout-icon { margin-right: 8px;
+#linxi .callout-icon { margin-right: 8px;
   margin-right: 6px;
 }
 
-#wemd .callout-note {
+#linxi .callout-note {
   border-left: 4px solid #6366f1;
 }
 
-#wemd .callout-tip {
+#linxi .callout-tip {
   border-left: 4px solid #C850C0;
 }
 
-#wemd .callout-important {
+#linxi .callout-important {
   border-left: 4px solid #4158D0;
 }
 
-#wemd .callout-warning {
+#linxi .callout-warning {
   border-left: 4px solid #FFCC70;
 }
 
-#wemd .callout-caution {
+#linxi .callout-caution {
   border-left: 4px solid #ef4444;
 }
 
 /* Imageflow CSS */
-#wemd .imageflow-layer1 {
+#linxi .imageflow-layer1 {
   margin-top: 1em;
   margin-bottom: 0.5em;
   /* white-space: normal; */
@@ -490,13 +490,13 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   overflow: hidden;
 }
 
-#wemd .imageflow-layer2 {
+#linxi .imageflow-layer2 {
   white-space: nowrap;
   width: 100%;
   overflow-x: scroll;
 }
 
-#wemd .imageflow-layer3 {
+#linxi .imageflow-layer3 {
   display: inline-block;
   word-wrap: break-word;
   white-space: normal;
@@ -506,7 +506,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   flex-shrink: 0;
 }
 
-#wemd .imageflow-img {
+#linxi .imageflow-img {
   display: block;
   width: 100%;
   height: auto;
@@ -515,7 +515,7 @@ export const auroraGlassTheme = `/* 极光玻璃风格 */
   border-radius: 4px;
 }
 
-#wemd .imageflow-caption {
+#linxi .imageflow-caption {
   text-align: center;
   margin-top: 0px;
   padding-top: 0px;

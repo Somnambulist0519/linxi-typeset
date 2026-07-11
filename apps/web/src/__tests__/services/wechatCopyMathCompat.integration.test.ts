@@ -17,7 +17,7 @@ vi.mock("react-hot-toast", () => ({
   },
 }));
 
-vi.mock("@wemd/core", () => ({
+vi.mock("@linxi/core", () => ({
   createMarkdownParser: () => ({
     render: mocked.parserRender,
   }),
@@ -88,7 +88,7 @@ describe("wechat copy math compatibility", () => {
     vi.clearAllMocks();
     mocked.parserRender.mockReturnValue("<p>$\\boldsymbol{x}$</p>");
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><p><span class="inline-equation" data-latex="\\boldsymbol{x}"><span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\\boldsymbol{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base" style="width:min-content;"><span class="mord boldsymbol">x</span></span></span></span></span></p></section>',
+      '<section id="linxi"><p><span class="inline-equation" data-latex="\\boldsymbol{x}"><span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\\boldsymbol{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base" style="width:min-content;"><span class="mord boldsymbol">x</span></span></span></span></span></p></section>',
     );
     mocked.uploadEditorImage.mockResolvedValue({
       url: "https://img.example.com/formula.svg",
@@ -149,7 +149,7 @@ describe("wechat copy math compatibility", () => {
   });
 
   it("removes hidden KaTeX source markup before clipboard write", async () => {
-    await copyToWechat("$\\boldsymbol{x}$", "#wemd p { margin: 18px 0; }");
+    await copyToWechat("$\\boldsymbol{x}$", "#linxi p { margin: 18px 0; }");
 
     const [payload] = mocked.electronClipboardWrite.mock.calls[0] as [
       { html: string; text: string },
@@ -168,7 +168,7 @@ describe("wechat copy math compatibility", () => {
 
   it("converts high-risk block formulas to images before clipboard write", async () => {
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
     );
     const tex2svg = vi.fn((latex: string) => {
       if (latex.includes("\\require")) {
@@ -198,7 +198,7 @@ describe("wechat copy math compatibility", () => {
 
     await copyToWechat(
       "$$\\boldsymbol{\\frac{x}{y}}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     const [payload] = mocked.electronClipboardWrite.mock.calls[0] as [
@@ -210,7 +210,7 @@ describe("wechat copy math compatibility", () => {
     expect(uploadedFile.name).toMatch(/\.svg$/);
     expect(uploadedFile.type).toBe("image/svg+xml");
     const svgText = await readFileAsText(uploadedFile);
-    expect(svgText).toContain("wemd-formula-bg");
+    expect(svgText).toContain("linxi-formula-bg");
     expect(svgText).toContain('fill="#ffffff"');
     expect(svgText).not.toContain("paint-order: stroke fill");
     expect(svgText).not.toContain("prefers-color-scheme");
@@ -237,7 +237,7 @@ describe("wechat copy math compatibility", () => {
 
   it("uploads different formula images in parallel", async () => {
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\frac{x}{y}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\sqrt{a+b}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">a</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\frac{x}{y}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\sqrt{a+b}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">a</span></span></span></span></section></section>',
     );
     const tex2svg = vi.fn(() => {
       const wrapper = document.createElement("div");
@@ -263,7 +263,7 @@ describe("wechat copy math compatibility", () => {
 
     const copyPromise = copyToWechat(
       "$$\\frac{x}{y}$$\n\n$$\\sqrt{a+b}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -285,7 +285,7 @@ describe("wechat copy math compatibility", () => {
 
   it("falls back to PNG when uploaded SVG image fails", async () => {
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\frac{12\\sqrt{7}}{\\sqrt{3}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\frac{12\\sqrt{7}}{\\sqrt{3}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
     );
     mocked.uploadEditorImage
       .mockRejectedValueOnce(new Error("SVG 上传失败"))
@@ -309,7 +309,7 @@ describe("wechat copy math compatibility", () => {
 
     await copyToWechat(
       "$$\\frac{12\\sqrt{7}}{\\sqrt{3}}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     const [payload] = mocked.electronClipboardWrite.mock.calls[0] as [
@@ -342,13 +342,13 @@ describe("wechat copy math compatibility", () => {
   it("continues copy when MathJax image fallback hangs", async () => {
     vi.useFakeTimers();
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\boldsymbol{x_1} + \\boldsymbol{A+B}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\boldsymbol{\\alpha}+\\boldsymbol{\\beta}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\boldsymbol{x_1} + \\boldsymbol{A+B}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span><span class="mord">x</span></span></span></span></section><section class="block-equation" data-latex="\\boldsymbol{\\alpha}+\\boldsymbol{\\beta}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span></span></span></span></section></section>',
     );
     mocked.loadMathJax.mockReturnValue(new Promise(() => undefined));
 
     const copyPromise = copyToWechat(
       "$$\\boldsymbol{x_1} + \\boldsymbol{A+B}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     await vi.advanceTimersByTimeAsync(4000);
@@ -373,7 +373,7 @@ describe("wechat copy math compatibility", () => {
 
   it("falls back to KaTeX HTML when formula image upload fails", async () => {
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\boldsymbol{\\frac{x}{y}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord katex-error">\\boldsymbol</span></span></span></span></section></section>',
     );
     mocked.uploadEditorImage.mockRejectedValue(new Error("图床上传失败"));
     mocked.loadMathJax.mockImplementation(async () => {
@@ -393,7 +393,7 @@ describe("wechat copy math compatibility", () => {
 
     await copyToWechat(
       "$$\\boldsymbol{\\frac{x}{y}}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     const [payload] = mocked.electronClipboardWrite.mock.calls[0] as [
@@ -414,7 +414,7 @@ describe("wechat copy math compatibility", () => {
 
   it("falls back to KaTeX HTML when uploaded formula image is not readable", async () => {
     mocked.processHtml.mockReturnValue(
-      '<section id="wemd"><section class="block-equation" data-latex="\\frac{12\\sqrt{7}}{\\sqrt{3}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
+      '<section id="linxi"><section class="block-equation" data-latex="\\frac{12\\sqrt{7}}{\\sqrt{3}}"><span class="katex"><span class="katex-html"><span class="base"><span class="mord">x</span></span></span></span></section></section>',
     );
     mocked.loadMathJax.mockImplementation(async () => {
       Object.defineProperty(window, "MathJax", {
@@ -457,7 +457,7 @@ describe("wechat copy math compatibility", () => {
 
     await copyToWechat(
       "$$\\frac{12\\sqrt{7}}{\\sqrt{3}}$$",
-      "#wemd p { margin: 18px 0; }",
+      "#linxi p { margin: 18px 0; }",
     );
 
     const [payload] = mocked.electronClipboardWrite.mock.calls[0] as [

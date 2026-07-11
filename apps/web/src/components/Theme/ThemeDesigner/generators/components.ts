@@ -10,40 +10,40 @@ export function generateComponents(
   presets: ComponentPresets,
 ): string {
   const { quotePreset } = presets;
-  const underlineStyle = "var(--wemd-underline-style)";
-  const underlineColor = "var(--wemd-underline-color)";
-  const hrColor = "var(--wemd-hr-color)";
-  const hrHeight = "var(--wemd-hr-height)";
+  const underlineStyle = "var(--linxi-underline-style)";
+  const underlineColor = "var(--linxi-underline-color)";
+  const hrColor = "var(--linxi-hr-color)";
+  const hrHeight = "var(--linxi-hr-height)";
 
-  return `#wemd blockquote, 
-#wemd .multiquote-1, 
-#wemd .multiquote-2, 
-#wemd .multiquote-3 {
-  margin: var(--wemd-paragraph-margin) 0 !important;
-  padding: var(--wemd-quote-padding-y) var(--wemd-quote-padding-x);
+  return `#linxi blockquote, 
+#linxi .multiquote-1, 
+#linxi .multiquote-2, 
+#linxi .multiquote-3 {
+  margin: var(--linxi-paragraph-margin) 0 !important;
+  padding: var(--linxi-quote-padding-y) var(--linxi-quote-padding-x);
   ${quotePreset.base}
 }
-#wemd blockquote p,
-#wemd .multiquote-1 p,
-#wemd .multiquote-2 p,
-#wemd .multiquote-3 p { 
-  color: var(--wemd-quote-text-color); 
+#linxi blockquote p,
+#linxi .multiquote-1 p,
+#linxi .multiquote-2 p,
+#linxi .multiquote-3 p { 
+  color: var(--linxi-quote-text-color); 
   margin: 0 !important;
-  font-size: var(--wemd-quote-font-size);
-  line-height: var(--wemd-quote-line-height);
+  font-size: var(--linxi-quote-font-size);
+  line-height: var(--linxi-quote-line-height);
   ${v.quoteTextCentered ? "text-align: center !important;" : ""}
 }
 
-#wemd pre {
-  margin: var(--wemd-paragraph-margin) 0;
+#linxi pre {
+  margin: var(--linxi-paragraph-margin) 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-#wemd pre code {
+#linxi pre code {
   display: block;
   background: transparent;
-  font-size: var(--wemd-code-font-size);
+  font-size: var(--linxi-code-font-size);
   padding: 16px;
   margin: 0;
   overflow-x: auto;
@@ -57,24 +57,24 @@ export function generateComponents(
   min-width: max-content;
 }
 
-#wemd pre.custom {
+#linxi pre.custom {
   position: relative;
-  margin: var(--wemd-paragraph-margin) 0;
-  background: var(--wemd-code-background);
+  margin: var(--linxi-paragraph-margin) 0;
+  background: var(--linxi-code-background);
   border-radius: 8px;
   overflow: hidden;
 }
 
-#wemd pre.custom > .mac-sign {
+#linxi pre.custom > .mac-sign {
   display: ${v.showMacBar ? "block" : "none"};
   line-height: 0;
 }
 
 ${getCodeThemeCSS(v.codeTheme)}
 
-#wemd code {
-  color: var(--wemd-inline-code-color);
-  background: var(--wemd-inline-code-background);
+#linxi code {
+  color: var(--linxi-inline-code-color);
+  background: var(--linxi-inline-code-background);
   padding: 2px 4px;
   border-radius: ${v.inlineCodeStyle === "rounded" ? "12px" : v.inlineCodeStyle === "github" ? "4px" : "2px"};
   font-size: 0.9em;
@@ -82,36 +82,36 @@ ${getCodeThemeCSS(v.codeTheme)}
   white-space: normal;
   letter-spacing: 0;
   ${v.inlineCodeStyle === "github" ? "border: 1px solid rgba(0,0,0,0.06);" : ""}
-  ${v.inlineCodeStyle === "color-text" ? `background: transparent; font-weight: bold; border-bottom: 2px solid var(--wemd-primary-color-50);` : ""}
+  ${v.inlineCodeStyle === "color-text" ? `background: transparent; font-weight: bold; border-bottom: 2px solid var(--linxi-primary-color-50);` : ""}
 }
 
 /* 代码块样式需要更高优先级覆盖行内代码样式 */
-#wemd pre code,
-#wemd pre code.hljs {
+#linxi pre code,
+#linxi pre code.hljs {
   white-space: pre;
   text-align: left;
   letter-spacing: 0;
   word-spacing: 0;
 }
 
-#wemd a {
-  color: var(--wemd-link-color);
+#linxi a {
+  color: var(--linxi-link-color);
   text-decoration: none;
-  border-bottom: ${v.linkUnderline ? `1px solid var(--wemd-link-color)` : "none"};
+  border-bottom: ${v.linkUnderline ? `1px solid var(--linxi-link-color)` : "none"};
   word-break: break-all;
 }
 
-#wemd em {
+#linxi em {
   font-style: italic;
-  color: var(--wemd-italic-color);
+  color: var(--linxi-italic-color);
 }
 
-#wemd del {
+#linxi del {
   text-decoration: line-through;
-  color: var(--wemd-del-color);
+  color: var(--linxi-del-color);
 }
 
-#wemd u {
+#linxi u {
   text-decoration-line: underline;
   text-decoration-style: ${underlineStyle};
   text-underline-offset: 0.18em;
@@ -119,15 +119,15 @@ ${getCodeThemeCSS(v.codeTheme)}
   text-decoration-color: ${underlineColor};
 }
 
-#wemd mark {
-  background: var(--wemd-mark-background);
-  color: var(--wemd-mark-color);
+#linxi mark {
+  background: var(--linxi-mark-background);
+  color: var(--linxi-mark-color);
   padding: 0 2px;
   border-radius: 2px;
 }
 
-#wemd hr {
-  margin: var(--wemd-hr-margin) 0;
+#linxi hr {
+  margin: var(--linxi-hr-margin) 0;
   border: 0;
   ${(() => {
     const style = v.hrStyle || "solid";
@@ -150,20 +150,20 @@ ${getCodeThemeCSS(v.codeTheme)}
     `;
   })()}
 }
-#wemd table {
+#linxi table {
   width: 100%;
   border-collapse: collapse;
-  margin: var(--wemd-paragraph-margin) 0;
+  margin: var(--linxi-paragraph-margin) 0;
 }
 
-#wemd th {
-  background: var(--wemd-table-header-background);
-  color: var(--wemd-table-header-color);
+#linxi th {
+  background: var(--linxi-table-header-background);
+  color: var(--linxi-table-header-color);
   font-weight: bold;
 }
 
-#wemd th, #wemd td {
-  border: 1px solid var(--wemd-table-border-color);
+#linxi th, #linxi td {
+  border: 1px solid var(--linxi-table-border-color);
   padding: 8px 12px;
   text-align: left;
 }
@@ -171,18 +171,18 @@ ${getCodeThemeCSS(v.codeTheme)}
 ${
   v.tableZebra
     ? `
-#wemd tr:nth-child(even) {
+#linxi tr:nth-child(even) {
   background: #fcfcfc;
 }`
     : ""
 }
 
-#wemd img {
+#linxi img {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: var(--wemd-image-margin) auto;
-  border-radius: var(--wemd-image-border-radius);
-  box-shadow: var(--wemd-image-shadow);
+  margin: var(--linxi-image-margin) auto;
+  border-radius: var(--linxi-image-border-radius);
+  box-shadow: var(--linxi-image-shadow);
 }`;
 }

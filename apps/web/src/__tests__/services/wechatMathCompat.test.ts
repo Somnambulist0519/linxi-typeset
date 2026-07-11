@@ -6,7 +6,7 @@ describe("wechatMathCompat", () => {
   it("removes hidden KaTeX MathML and TeX source before WeChat copy", () => {
     const container = document.createElement("div");
     container.innerHTML = `
-      <section id="wemd">
+      <section id="linxi">
         <p>
           <span class="inline-equation" data-latex="\\boldsymbol{x}">
             <span class="katex">

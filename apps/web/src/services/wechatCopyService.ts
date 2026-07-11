@@ -4,7 +4,7 @@
  */
 
 import toast from "react-hot-toast";
-import { processHtml, createMarkdownParser } from "@wemd/core";
+import { processHtml, createMarkdownParser } from "@linxi/core";
 import katexCss from "katex/dist/katex.min.css?raw";
 import { convertLinksToFootnotes } from "../utils/linkFootnote";
 import { getLinkToFootnoteEnabled } from "../components/Editor/ToolbarState";
@@ -235,7 +235,7 @@ export async function copyToWechat(
           copied = electronResult.success;
           if (!electronResult.success) {
             console.warn(
-              "[WeMD] Electron clipboard bridge unavailable, fallback to browser copy chain",
+              "[林希] Electron clipboard bridge unavailable, fallback to browser copy chain",
               electronResult.error || "unknown error",
             );
           }
@@ -252,7 +252,7 @@ export async function copyToWechat(
     // 最后回退到 Clipboard API
     if (!copied && navigator.clipboard && window.ClipboardItem) {
       console.warn(
-        "[WeMD] native execCommand copy unavailable, fallback to Clipboard API",
+        "[林希] native execCommand copy unavailable, fallback to Clipboard API",
       );
       try {
         const blob = new Blob([container.innerHTML], { type: "text/html" });

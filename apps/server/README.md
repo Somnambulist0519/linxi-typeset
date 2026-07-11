@@ -1,6 +1,6 @@
-# WeMD Server
+# 林希的排版工具 Server
 
-`apps/server` 是 WeMD 的 NestJS 图片上传服务，主要承接本地或私有化部署场景下的上传能力。目前包含上传模块与腾讯 COS 服务封装。
+`apps/server` 是 林希的排版工具 的 NestJS 图片上传服务，主要承接本地或私有化部署场景下的上传能力。目前包含上传模块与腾讯 COS 服务封装。
 
 ## 目录结构
 
@@ -18,13 +18,13 @@ apps/server/
 ## 常用命令
 
 ```bash
-pnpm --filter @wemd/server dev
-pnpm --filter @wemd/server build
-pnpm --filter @wemd/server test
-pnpm --filter @wemd/server test:e2e
+pnpm --filter @linxi/server dev
+pnpm --filter @linxi/server build
+pnpm --filter @linxi/server test
+pnpm --filter @linxi/server test:e2e
 ```
 
 ## 开发注意
 
 - 上传能力涉及云服务密钥，示例、测试和文档中不要提交真实密钥。
-- Server 不承载文章草稿存储；WeMD 的写作数据仍以本地优先为核心原则。
+- Server 不承载文章草稿存储；林希的排版工具 的写作数据仍以本地优先为核心原则。

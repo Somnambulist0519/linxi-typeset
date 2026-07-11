@@ -1,7 +1,7 @@
 import juice from "juice";
 
-const DATA_TOOL = "WeMD编辑器";
-const SECTION_ID = "wemd";
+const DATA_TOOL = "林希排版工具";
+const SECTION_ID = "linxi";
 
 const BLOCK_TAGS = [
   "p",

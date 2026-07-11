@@ -2,8 +2,6 @@ import { useRef, useState, useEffect } from "react";
 import {
   Heading,
   List,
-  Image,
-  Loader2,
   Workflow,
   ChevronRight,
   ChevronLeft,
@@ -11,11 +9,6 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-import {
-  WECHAT_IMAGE_MAX_SIZE_BYTES,
-  formatImageSize,
-} from "../../services/image/autoCompressImage";
-import { uploadEditorImage } from "../../services/image/imageUploadFlow";
 import {
   blockTools,
   headingOptions,
@@ -33,8 +26,6 @@ interface ToolbarProps {
 }
 
 export function Toolbar({ onInsert }: ToolbarProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState(false);
   const [showMermaidMenu, setShowMermaidMenu] = useState(false);
   const [showMermaidMore, setShowMermaidMore] = useState(false);
   const [showHeadingMenu, setShowHeadingMenu] = useState(false);
@@ -48,14 +39,14 @@ export function Toolbar({ onInsert }: ToolbarProps) {
     "left" | "right"
   >("right");
   const [linkToFootnote, setLinkToFootnote] = useState(() => {
-    const saved = localStorage.getItem("wemd-link-to-footnote");
+    const saved = localStorage.getItem("linxi-link-to-footnote");
     return saved === "true";
   });
 
   // 同步状态到全局变量和 localStorage
   useEffect(() => {
     setLinkToFootnoteEnabled(linkToFootnote);
-    localStorage.setItem("wemd-link-to-footnote", String(linkToFootnote));
+    localStorage.setItem("linxi-link-to-footnote", String(linkToFootnote));
   }, [linkToFootnote]);
 
   // 点击外部关闭所有菜单
@@ -131,54 +122,6 @@ export function Toolbar({ onInsert }: ToolbarProps) {
       }
       return next;
     });
-  };
-
-  const handleImageClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    // 验证文件类型
-    if (!file.type.startsWith("image/")) {
-      toast.error("请选择图片文件");
-      return;
-    }
-
-    setUploading(true);
-    const needAutoCompress = file.size > WECHAT_IMAGE_MAX_SIZE_BYTES;
-    const loadingMessage = needAutoCompress
-      ? "正在压缩并上传图片..."
-      : "正在上传图片...";
-    const loadingToastId = toast.loading(loadingMessage);
-
-    try {
-      const result = await uploadEditorImage(file, {
-        compressionOptions: { maxSizeBytes: WECHAT_IMAGE_MAX_SIZE_BYTES },
-      });
-
-      // 插入 Markdown
-      onInsert("![", `](${result.url})`, file.name.replace(/\.[^/.]+$/, ""));
-
-      const successMessage = result.compressed
-        ? `图片上传成功（已自动压缩 ${formatImageSize(
-            result.originalSize,
-          )} -> ${formatImageSize(result.finalSize)}）`
-        : "图片上传成功";
-      toast.success(successMessage);
-    } catch (error) {
-      console.error("图片上传失败:", error);
-      toast.error(error instanceof Error ? error.message : "图片上传失败");
-    } finally {
-      toast.dismiss(loadingToastId);
-      setUploading(false);
-      // 清空 input，允许重复上传同一文件
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-    }
   };
 
   const toggleLinkToFootnote = () => {
@@ -347,20 +290,6 @@ export function Toolbar({ onInsert }: ToolbarProps) {
         )}
       </div>
 
-      {/* 图片上传按钮 */}
-      <button
-        className="md-toolbar-btn"
-        onClick={handleImageClick}
-        disabled={uploading}
-        data-tooltip="上传图片"
-      >
-        {uploading ? (
-          <Loader2 size={16} className="spinning" />
-        ) : (
-          <Image size={16} />
-        )}
-      </button>
-
       {/* 分隔符 */}
       <div className="md-toolbar-divider" />
 
@@ -375,15 +304,6 @@ export function Toolbar({ onInsert }: ToolbarProps) {
 
       {/* 语法帮助 */}
       <SyntaxHelpPopover />
-
-      {/* 隐藏的文件输入 */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleFileChange}
-        style={{ display: "none" }}
-      />
     </div>
   );
 }

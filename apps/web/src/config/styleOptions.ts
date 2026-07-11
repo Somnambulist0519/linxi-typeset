@@ -33,7 +33,7 @@ export const fontSizeOptions: StyleOption[] = [
 ];
 
 export const primaryColorOptions: StyleOption[] = [
-  { label: "翡翠绿", value: "#07C160", desc: "微信绿" },
+  { label: "翡翠绿", value: "#07C160", desc: "经典绿" },
   { label: "活力橘", value: "#FA5151", desc: "热情活力" },
   { label: "天空蓝", value: "#55C9EA", desc: "清爽自由" },
   { label: "樱花粉", value: "#FF85C0", desc: "浪漫柔和" },

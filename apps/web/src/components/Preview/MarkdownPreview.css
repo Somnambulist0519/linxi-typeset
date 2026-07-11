@@ -34,7 +34,7 @@
   flex: 1;
   overflow-y: auto;
   overflow-x: auto;
-  padding: 24px 0;
+  padding: 40px 0 28px;
 }
 
 .preview-content {
@@ -44,8 +44,10 @@
   background: var(--bg-primary);
   padding: 24px 20px;
   border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
   box-shadow: var(--shadow-md);
   min-height: calc(100% - 48px);
+  position: relative;
 }
 
 /* 响应式 */
@@ -60,19 +62,19 @@
 }
 
 /* 确保斜体样式生效 */
-#wemd em {
+#linxi em {
   font-style: italic !important;
   font-synthesis: style;
   /* 允许浏览器合成斜体 */
 }
 
 /* 表格容器横向滚动（主题 CSS 可能缺失此规则） */
-#wemd .table-container {
+#linxi .table-container {
   overflow-x: auto;
 }
 
 /* 强制图片自适应，修复浏览器存储模式下图片过大的问题 */
-#wemd img {
+#linxi img {
   max-width: 100% !important;
   height: auto !important;
   display: block;
@@ -80,7 +82,7 @@
 }
 
 /* 针对整个预览容器启用字体合成 */
-#wemd {
+#linxi {
   font-synthesis: style weight;
 }
 

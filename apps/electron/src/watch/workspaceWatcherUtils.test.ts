@@ -11,7 +11,7 @@ import {
 } from "./workspaceWatcherUtils";
 
 const makeTempWorkspace = () =>
-  fs.mkdtempSync(path.join(os.tmpdir(), "wemd-electron-watch-"));
+  fs.mkdtempSync(path.join(os.tmpdir(), "linxi-electron-watch-"));
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

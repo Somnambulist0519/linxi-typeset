@@ -202,12 +202,12 @@ const hasAutoHorizontalMargin = (node: HTMLElement): boolean => {
 
 // ── DOM 变换 ────────────────────────────────────────
 
-const transformWemdRootSectionToDiv = (container: HTMLElement): void => {
+const transformLinxiRootSectionToDiv = (container: HTMLElement): void => {
   const root = container.firstElementChild;
   if (
     !(root instanceof HTMLElement) ||
     root.tagName !== "SECTION" ||
-    root.id !== "wemd" ||
+    root.id !== "linxi" ||
     container.childElementCount !== 1
   ) {
     return;
@@ -225,7 +225,7 @@ const transformWemdRootSectionToDiv = (container: HTMLElement): void => {
 
 export const stripCopyMetadata = (container: HTMLElement): void => {
   const root = container.firstElementChild;
-  if (root instanceof HTMLElement && root.id === "wemd") {
+  if (root instanceof HTMLElement && root.id === "linxi") {
     root.removeAttribute("id");
   }
 
@@ -234,9 +234,9 @@ export const stripCopyMetadata = (container: HTMLElement): void => {
   });
 
   container
-    .querySelectorAll<HTMLElement>("[data-wemd-counter-generated]")
+    .querySelectorAll<HTMLElement>("[data-linxi-counter-generated]")
     .forEach((node) => {
-      node.removeAttribute("data-wemd-counter-generated");
+      node.removeAttribute("data-linxi-counter-generated");
     });
 };
 
@@ -471,7 +471,7 @@ const normalizeBlockBackgroundForWechat = (
 // ── 对外入口 ────────────────────────────────────────
 
 export const normalizeCopyContainer = (container: HTMLElement): void => {
-  transformWemdRootSectionToDiv(container);
+  transformLinxiRootSectionToDiv(container);
   stripCopyMetadata(container);
   const rootBgColor = extractRootBackgroundColor(container);
   relocateRootPaddingToInnerWrapper(container);

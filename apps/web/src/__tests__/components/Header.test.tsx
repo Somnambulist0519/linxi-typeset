@@ -15,16 +15,6 @@ vi.mock("../../components/Theme/ThemePanel", () => ({
   ThemePanel: ({ open }: { open: boolean }) =>
     open ? <div data-testid="theme-panel">Theme Panel</div> : null,
 }));
-vi.mock("../../components/StorageModeSelector/StorageModeSelector", () => ({
-  StorageModeSelector: () => (
-    <div data-testid="storage-selector">Storage Selector</div>
-  ),
-}));
-vi.mock("../../components/Settings/ImageHostSettings", () => ({
-  ImageHostSettings: () => (
-    <div data-testid="image-host-settings">Image Host Settings</div>
-  ),
-}));
 
 describe("Header", () => {
   // Default mocks
@@ -71,7 +61,7 @@ describe("Header", () => {
       window.localStorage &&
       typeof window.localStorage.removeItem === "function"
     ) {
-      window.localStorage.removeItem("wemd-header-autohide");
+      window.localStorage.removeItem("linxi-header-autohide");
     }
 
     // Setup default hook returns
@@ -105,8 +95,8 @@ describe("Header", () => {
   it("renders logo and core elements", () => {
     render(<Header />);
 
-    expect(screen.getByText("WeMD")).toBeInTheDocument();
-    expect(screen.getByText("公众号 Markdown 排版编辑器")).toBeInTheDocument();
+    expect(screen.getByText("林希的排版工具")).toBeInTheDocument();
+    expect(screen.getByText("Markdown 公众号一键排版")).toBeInTheDocument();
     expect(screen.getByText("复制到公众号")).toBeInTheDocument();
   });
 
@@ -191,7 +181,6 @@ describe("Header", () => {
 
     expect(screen.getByLabelText("显示标题栏")).toBeInTheDocument();
     expect(screen.getByLabelText("主题管理")).toBeInTheDocument();
-    expect(screen.getByLabelText("图床设置")).toBeInTheDocument();
     expect(screen.getByLabelText("复制到公众号")).toBeInTheDocument();
   });
 
@@ -202,7 +191,7 @@ describe("Header", () => {
 
     await waitFor(() => {
       expect(storageMock.setItem).toHaveBeenCalledWith(
-        "wemd-header-autohide",
+        "linxi-header-autohide",
         "true",
       );
     });

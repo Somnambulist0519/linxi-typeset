@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="apps/web/public/favicon-dark.svg" width="80" height="80" alt="WeMD Logo" />
+  <img src="apps/web/public/favicon-dark.svg" width="80" height="80" alt="林希的排版工具 Logo" />
 </p>
 
-<h1 align="center">WeMD</h1>
+<h1 align="center">林希的排版工具</h1>
 
 <p align="center">
   <strong>更优雅的 Markdown 公众号排版工具</strong>
@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://wemd.app">🌐 官网</a> •
-  <a href="https://edit.wemd.app">✏️ 在线使用</a> •
-  <a href="https://wemd.app/docs">📖 文档</a> •
-  <a href="https://github.com/tenngoxars/WeMD/releases">📦 下载桌面版</a>
+  <a href="https://linxi-typeset.app">🌐 官网</a> •
+  <a href="https://linxi-typeset.app">✏️ 在线使用</a> •
+  <a href="https://linxi-typeset.app/docs">📖 文档</a> •
+  <a href="https://linxi-typeset.app">📦 下载桌面版</a>
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@
 
 ### 微信深色模式预览算法
 
-WeMD 内置了一套**色彩语义保全算法**，可在编辑器中预览微信公众号深色模式下的实际效果，还原度达 **98% 以上**。
+林希的排版工具 内置了一套**色彩语义保全算法**，可在编辑器中预览微信公众号深色模式下的实际效果，还原度达 **98% 以上**。
 
 > 该算法基于微信官方开源的 [wechatjs/mp-darkmode](https://github.com/wechatjs/mp-darkmode) 核心算法迁移并优化，旨在保证高性能 CSS 转换的同时提供最接近官方的渲染效果。
 
@@ -62,7 +62,7 @@ WeMD 内置了一套**色彩语义保全算法**，可在编辑器中预览微�
 
 这（可能）是目前市面上除官方外唯一针对微信公众号深色模式预览的开源解决方案。
 
-👉 **[查看算法详细原理解析](https://wemd.app/docs/reference/dark-mode-algorithm.html)** | **[查看算法源码](packages/core/src/wechatDarkMode.ts)**
+👉 **[查看算法详细原理解析](https://linxi-typeset.app/docs/reference/dark-mode-algorithm.html)** | **[查看算法源码](packages/core/src/wechatDarkMode.ts)**
 
 ---
 
@@ -70,27 +70,27 @@ WeMD 内置了一套**色彩语义保全算法**，可在编辑器中预览微�
 
 ### 在线使用
 
-直接访问 **[edit.wemd.app](https://edit.wemd.app)** 即可开始写作，无需安装，同样支持纯本地存储。
+直接访问 **[linxi-typeset.app](https://linxi-typeset.app)** 即可开始写作，无需安装，同样支持纯本地存储。
 
 ### 桌面版下载
 
-前往 [Releases](https://github.com/tenngoxars/WeMD/releases) 下载对应平台安装包：
+前往 [Releases](https://linxi-typeset.app) 下载对应平台安装包：
 
-- **macOS**：`WeMD-<版本号>-arm64-mac.zip`（Apple Silicon）
-- **Windows**：`WeMD.Setup.<版本号>.exe`
-- **Linux**：`WeMD-<版本号>.AppImage`
+- **macOS**：`林希的排版工具-<版本号>-arm64-mac.zip`（Apple Silicon）
+- **Windows**：`林希的排版工具.Setup.<版本号>.exe`
+- **Linux**：`林希的排版工具-<版本号>.AppImage`
 
 > 当前自动发布的 macOS 安装包为 Apple Silicon 版本；Intel Mac 可优先使用在线版或自行从源码构建。
 
 > ⚠️ **macOS 用户注意**：首次打开时如提示"应用已损坏"，请在终端执行：
 >
 > ```bash
-> xattr -cr /Applications/WeMD.app
+> xattr -cr /Applications/林希的排版工具.app
 > ```
 >
 > ⚠️ **Windows 用户注意**：如 SmartScreen 提示"未知发布者"，点击「更多信息」→「仍要运行」
 >
-> ⚠️ **Linux 用户注意**：运行前需设置可执行权限：`chmod +x WeMD.AppImage`
+> ⚠️ **Linux 用户注意**：运行前需设置可执行权限：`chmod +x 林希的排版工具.AppImage`
 
 ### Docker 部署
 
@@ -101,11 +101,11 @@ docker compose up -d
 
 访问 `http://localhost:8080` 即可使用。
 
-默认会拉取 `ghcr.io/tenngoxars/wemd-web:latest`。  
+默认会拉取 `ghcr.io/linxi/typeset-web:latest`。  
 如需指定版本镜像，可覆盖环境变量：
 
 ```bash
-WEMD_IMAGE=ghcr.io/tenngoxars/wemd-web:<版本号> docker compose up -d
+LINXI_IMAGE=ghcr.io/linxi/typeset-web:<版本号> docker compose up -d
 ```
 
 ---
@@ -134,11 +134,11 @@ pnpm dev:desktop
 
 ```bash
 # 构建 Web
-pnpm --filter @wemd/web build
+pnpm --filter @linxi/web build
 
 # 构建桌面应用
-pnpm --filter wemd-electron run build:mac  # macOS
-pnpm --filter wemd-electron run build:win  # Windows
+pnpm --filter linxi-electron run build:mac  # macOS
+pnpm --filter linxi-electron run build:win  # Windows
 ```
 
 ---
@@ -146,7 +146,7 @@ pnpm --filter wemd-electron run build:win  # Windows
 ## 📁 项目结构
 
 ```
-WeMD/
+林希的排版工具/
 ├── apps/
 │   ├── web/        # React + Vite 前端
 │   ├── electron/   # Electron 桌面端
@@ -169,9 +169,9 @@ WeMD/
 
 ## 💬 反馈与贡献
 
-如有问题或建议，欢迎提交 [Issue](https://github.com/tenngoxars/WeMD/issues)。
+如有问题或建议，欢迎提交 [Issue](https://linxi-typeset.app)。
 
-WeMD 已开放外部贡献。准备提交代码前，请先阅读 [贡献指南](CONTRIBUTING.md)，确认本地开发环境、改动边界和必要检查项。
+林希的排版工具 已开放外部贡献。准备提交代码前，请先阅读 [贡献指南](CONTRIBUTING.md)，确认本地开发环境、改动边界和必要检查项。
 
 ---
 
@@ -183,4 +183,4 @@ WeMD 已开放外部贡献。准备提交代码前，请先阅读 [贡献指南]
 
 ## 📄 License
 
-[MIT](LICENSE) © WeMD Team
+[MIT](LICENSE) © 林希的排版工具 Team

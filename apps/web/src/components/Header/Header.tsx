@@ -5,22 +5,10 @@ import "./Header.css";
 const ThemePanel = lazy(() =>
   import("../Theme/ThemePanel").then((m) => ({ default: m.ThemePanel })),
 );
-const StorageModeSelector = lazy(() =>
-  import("../StorageModeSelector/StorageModeSelector").then((m) => ({
-    default: m.StorageModeSelector,
-  })),
-);
-const ImageHostSettings = lazy(() =>
-  import("../Settings/ImageHostSettings").then((m) => ({
-    default: m.ImageHostSettings,
-  })),
-);
 import {
-  Layers,
   Palette,
   Send,
   Code,
-  ImageIcon,
   Sun,
   Moon,
   ChevronsUp,
@@ -28,37 +16,17 @@ import {
 } from "lucide-react";
 import { useUITheme } from "../../hooks/useUITheme";
 import { useWindowControls } from "../../hooks/useWindowControls";
-import { Modal, FloatingToolbarButton } from "../common";
+import { FloatingToolbarButton } from "../common";
 
-const DefaultLogoMark = () => (
-  <svg
-    width="40"
-    height="40"
-    viewBox="0 0 200 200"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <path
-      d="M40 20 H160 C171 20 180 29 180 40 V140 C180 151 171 160 160 160 H140 L140 185 L110 160 H40 C29 160 20 151 20 140 V40 C20 29 29 20 40 20 Z"
-      fill="#1A1A1A"
-    />
-    <rect x="50" y="50" width="100" height="12" rx="6" fill="#07C160" />
-    <path
-      d="M60 85 L60 130 H80 L80 110 L100 130 L120 110 L120 130 H140 L140 85 L120 85 L100 105 L80 85 Z"
-      fill="#FFFFFF"
-    />
-  </svg>
-);
+const linxiLogoSrc = `${import.meta.env.BASE_URL}favicon.svg`;
 
-const structuralismLogoSrc = `${import.meta.env.BASE_URL}favicon-light.svg`;
-
-const StructuralismLogoMark = () => (
+const LinxiLogoMark = ({ size = 40 }: { size?: number }) => (
   <img
-    src={structuralismLogoSrc}
-    alt="WeMD Logo"
-    width={40}
-    height={40}
-    style={{ display: "block" }}
+    src={linxiLogoSrc}
+    alt="林希的排版工具 Logo"
+    width={size}
+    height={size}
+    style={{ display: "block", borderRadius: size * 0.23 }}
   />
 );
 
@@ -113,11 +81,8 @@ const WindowControls = ({ fixed = false }: { fixed?: boolean }) => {
 export function Header() {
   const { copyToWechat, copyAsHtml } = useEditorStore();
   const [showThemePanel, setShowThemePanel] = useState(false);
-  const [showStorageModal, setShowStorageModal] = useState(false);
-  const [showImageHostModal, setShowImageHostModal] = useState(false);
   const uiTheme = useUITheme((state) => state.theme);
   const setTheme = useUITheme((state) => state.setTheme);
-  const isStructuralismUI = uiTheme === "dark";
 
   const { isElectron, isWindows, platform } = useWindowControls();
 
@@ -125,7 +90,7 @@ export function Header() {
   const [autoHide, setAutoHide] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
-      return window.localStorage.getItem("wemd-header-autohide") === "true";
+      return window.localStorage.getItem("linxi-header-autohide") === "true";
     } catch {
       return false;
     }
@@ -135,7 +100,7 @@ export function Header() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      window.localStorage.setItem("wemd-header-autohide", String(autoHide));
+      window.localStorage.setItem("linxi-header-autohide", String(autoHide));
     } catch {
       // 忽略存储不可用的场景（如隐私模式）
     }
@@ -177,18 +142,6 @@ export function Header() {
             label={uiTheme === "dark" ? "亮色模式" : "暗色模式"}
             onClick={() => setTheme(uiTheme === "dark" ? "default" : "dark")}
           />
-          {!isElectron && (
-            <FloatingToolbarButton
-              icon={<Layers size={18} strokeWidth={2} />}
-              label="存储模式"
-              onClick={() => setShowStorageModal(true)}
-            />
-          )}
-          <FloatingToolbarButton
-            icon={<ImageIcon size={18} strokeWidth={2} />}
-            label="图床设置"
-            onClick={() => setShowImageHostModal(true)}
-          />
           <FloatingToolbarButton
             icon={<Palette size={18} strokeWidth={2} />}
             label="主题管理"
@@ -214,14 +167,10 @@ export function Header() {
       >
         <div className="header-left">
           <div className="logo">
-            {isStructuralismUI ? (
-              <StructuralismLogoMark />
-            ) : (
-              <DefaultLogoMark />
-            )}
+            <LinxiLogoMark />
             <div className="logo-info">
-              <span className="logo-text">WeMD</span>
-              <span className="logo-subtitle">公众号 Markdown 排版编辑器</span>
+              <span className="logo-text">林希的排版工具</span>
+              <span className="logo-subtitle">Markdown 公众号一键排版</span>
             </div>
           </div>
         </div>
@@ -241,22 +190,6 @@ export function Header() {
               ) : (
                 <Moon size={18} strokeWidth={2} />
               )}
-            </button>
-            {!isElectron && (
-              <button
-                className="btn-secondary"
-                onClick={() => setShowStorageModal(true)}
-              >
-                <Layers size={18} strokeWidth={2} />
-                <span>存储模式</span>
-              </button>
-            )}
-            <button
-              className="btn-secondary"
-              onClick={() => setShowImageHostModal(true)}
-            >
-              <ImageIcon size={18} strokeWidth={2} />
-              <span>图床设置</span>
             </button>
             <button
               className="btn-secondary"
@@ -297,39 +230,6 @@ export function Header() {
           onClose={() => setShowThemePanel(false)}
         />
       </Suspense>
-
-      <Modal
-        open={showStorageModal}
-        onClose={() => setShowStorageModal(false)}
-        title="选择存储模式"
-      >
-        <Suspense
-          fallback={
-            <div style={{ padding: "20px", textAlign: "center" }}>
-              loading...
-            </div>
-          }
-        >
-          <StorageModeSelector />
-        </Suspense>
-      </Modal>
-
-      <Modal
-        open={showImageHostModal}
-        onClose={() => setShowImageHostModal(false)}
-        title="图床设置"
-        className="modal-narrow"
-      >
-        <Suspense
-          fallback={
-            <div style={{ padding: "20px", textAlign: "center" }}>
-              loading...
-            </div>
-          }
-        >
-          <ImageHostSettings />
-        </Suspense>
-      </Modal>
     </>
   );
 }

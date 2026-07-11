@@ -1,5 +1,5 @@
 export const academicPaperTheme = `/* 学术论文风格 */
-#wemd {
+#linxi {
     padding: 5px 20px;
     max-width: 677px;
     margin: 0 auto;
@@ -12,7 +12,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
 }
 
 /* 正文 - 移除首行缩进，改用段间距适应移动端 */
-#wemd p {
+#linxi p {
     margin: 16px 0;
     line-height: 1.7;
     text-align: justify;
@@ -22,25 +22,25 @@ export const academicPaperTheme = `/* 学术论文风格 */
 }
 
 /* 一级标题 - 居中论文题 */
-#wemd h1 {
+#linxi h1 {
     margin: 40px 0 30px;
     text-align: center;
     line-height: 1.4;
 }
 
-#wemd h1 .content {
+#linxi h1 .content {
     font-size: 22px;
     font-weight: bold;
     color: #000;
 }
 
-#wemd h1 .prefix,
-#wemd h1 .suffix {
+#linxi h1 .prefix,
+#linxi h1 .suffix {
     display: none;
 }
 
 /* 二级标题 - 章节 Section */
-#wemd h2 {
+#linxi h2 {
     margin: 30px 0 15px;
     text-align: left;
     border-bottom: 2px solid #000;
@@ -48,40 +48,40 @@ export const academicPaperTheme = `/* 学术论文风格 */
     padding-bottom: 8px;
 }
 
-#wemd h2 .content {
+#linxi h2 .content {
     font-size: 18px;
     font-weight: bold;
     color: #000;
 }
 
-#wemd h2 .prefix,
-#wemd h2 .suffix {
+#linxi h2 .prefix,
+#linxi h2 .suffix {
     display: none;
 }
 
 /* 三级标题 - Subsection */
-#wemd h3 {
+#linxi h3 {
     margin: 20px 0 10px;
 }
 
-#wemd h3 .content {
+#linxi h3 .content {
     font-size: 16px;
     font-weight: bold;
     color: #800000;
     /* 栗色，区分层级 */
 }
 
-#wemd h3 .prefix,
-#wemd h3 .suffix {
+#linxi h3 .prefix,
+#linxi h3 .suffix {
     display: none;
 }
 
 /* 四级标题 */
-#wemd h4 {
+#linxi h4 {
     margin: 15px 0 5px;
 }
 
-#wemd h4 .content {
+#linxi h4 .content {
     font-size: 16px;
     font-weight: bold;
     font-style: italic;
@@ -89,13 +89,13 @@ export const academicPaperTheme = `/* 学术论文风格 */
     color: #333;
 }
 
-#wemd h4 .prefix,
-#wemd h4 .suffix {
+#linxi h4 .prefix,
+#linxi h4 .suffix {
     display: none;
 }
 
 /* 引用 - 简洁边框 */
-#wemd .multiquote-1 {
+#linxi .multiquote-1 {
     margin: 20px 0;
     padding: 16px 20px;
     background: #fafafa;
@@ -103,7 +103,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
     border-left: 4px solid #666;
 }
 
-#wemd .multiquote-1 p {
+#linxi .multiquote-1 p {
     color: #555;
     font-size: 15px;
     margin: 0;
@@ -111,107 +111,107 @@ export const academicPaperTheme = `/* 学术论文风格 */
     text-indent: 0;
 }
 
-#wemd .multiquote-2 {
+#linxi .multiquote-2 {
     margin: 18px 0 18px 20px;
     padding: 14px 18px;
     background: #fafafa;
     border: 1px solid #ddd;
 }
 
-#wemd .multiquote-2 p {
+#linxi .multiquote-2 p {
     color: #555;
     font-size: 15px;
     margin: 0;
 }
 
-#wemd .multiquote-3 {
+#linxi .multiquote-3 {
     margin: 16px 0 16px 20px;
     padding: 12px 16px;
     background: #fcfcfc;
     border: 1px solid #e0e0e0;
 }
 
-#wemd .multiquote-3 p {
+#linxi .multiquote-3 p {
     color: #555;
     font-size: 15px;
     margin: 0;
 }
 
 /* 列表 */
-#wemd ul {
+#linxi ul {
     list-style: disc;
     padding-left: 20px;
     margin: 16px 0;
 }
 
-#wemd ul ul {
+#linxi ul ul {
     list-style-type: square;
     margin-top: 5px;
 }
 
-#wemd ol {
+#linxi ol {
     list-style: decimal;
     padding-left: 20px;
     margin: 16px 0;
 }
 
-#wemd ol ol {
+#linxi ol ol {
     list-style-type: lower-alpha;
 }
 
-#wemd li section {
+#linxi li section {
     color: #333;
     line-height: 1.6;
 }
 
 /* 链接 - 经典深蓝 */
-#wemd a {
+#linxi a {
     color: #000080;
     text-decoration: underline;
 }
 
 /* 加粗 */
-#wemd strong {
+#linxi strong {
     color: #000;
     font-weight: bold;
 }
 
 /* 斜体 */
-#wemd em {
+#linxi em {
     font-style: italic;
     color: #000;
 }
 
 /* 加粗斜体 */
-#wemd em strong {
+#linxi em strong {
     font-weight: bold;
     font-style: italic;
     color: #000;
 }
 
 /* 高亮 - 学术标记风格 */
-#wemd mark {
+#linxi mark {
     background: #fff3cd;
     color: #000;
     padding: 0 2px;
 }
 
 /* 删除线 */
-#wemd del {
+#linxi del {
     text-decoration: line-through;
     color: #666;
     opacity: 0.7;
 }
 
 /* 图片 - 简洁无装饰 */
-#wemd img {
+#linxi img {
     display: block;
     margin: 30px auto;
     width: 100%;
     border: 1px solid #ddd;
 }
 
-#wemd figcaption {
+#linxi figcaption {
     margin-top: 8px;
     text-align: center;
     color: #666;
@@ -223,8 +223,8 @@ export const academicPaperTheme = `/* 学术论文风格 */
  * 行内代码 - LaTeX \texttt 风格 (修复重点)
  * 纯黑文字 + 极淡灰底 + 等宽字体
  */
-#wemd p code,
-#wemd li code {
+#linxi p code,
+#linxi li code {
     color: #000;
     /* 纯黑 */
     background: #f4f4f4;
@@ -241,7 +241,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
 
 /* 代码块 - 简单的学术风格 */
 /* 注意：不要设置 color，让语法高亮主题控制文字颜色 */
-#wemd pre code.hljs {
+#linxi pre code.hljs {
     background: #f9f9f9;
     border: 1px solid #ccc;
     /* color 由 .hljs 语法高亮主题控制 */
@@ -256,12 +256,12 @@ export const academicPaperTheme = `/* 学术论文风格 */
 }
 
 /* 如果没有语法高亮，设置默认颜色 */
-#wemd pre code:not(.hljs) {
+#linxi pre code:not(.hljs) {
     color: #333;
 }
 
 /* 表格 - 经典三线表 */
-#wemd table {
+#linxi table {
     width: 100%;
     border-collapse: collapse;
     margin: 20px 0;
@@ -270,7 +270,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
     border-bottom: 2px solid #000;
 }
 
-#wemd table tr th {
+#linxi table tr th {
     border-bottom: 1px solid #000;
     padding: 10px 5px;
     font-weight: bold;
@@ -278,7 +278,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
     background: #fff;
 }
 
-#wemd table tr td {
+#linxi table tr td {
     padding: 10px 5px;
     border: none;
     text-align: center;
@@ -286,17 +286,17 @@ export const academicPaperTheme = `/* 学术论文风格 */
 }
 
 /* 隔行微底色 */
-#wemd table tr:nth-child(even) td {
+#linxi table tr:nth-child(even) td {
     background-color: #fafafa;
 }
 
 /* 脚注 */
-#wemd .footnote-word,
-#wemd .footnote-ref {
+#linxi .footnote-word,
+#linxi .footnote-ref {
     color: #000080;
 }
 
-#wemd .footnotes-sep {
+#linxi .footnotes-sep {
     border-top: 1px solid #ccc;
     padding-top: 10px;
     margin-top: 40px;
@@ -304,7 +304,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
     /* 短线 */
 }
 
-#wemd .footnote-num {
+#linxi .footnote-num {
     font-weight: bold;
     color: #000;
     margin-right: 4px;
@@ -312,24 +312,24 @@ export const academicPaperTheme = `/* 学术论文风格 */
     font-size: 10px;
 }
 
-#wemd .footnote-item p {
+#linxi .footnote-item p {
     color: #666;
     font-size: 12px;
     margin: 4px 0;
 }
 
 /* 公式 */
-#wemd .block-equation > svg {
+#linxi .block-equation > svg {
     max-width: 100% !important;
 }
 
-#wemd .inline-equation > svg {
+#linxi .inline-equation > svg {
     max-width: 100%;
     vertical-align: middle;
 }
 
 /* 提示块 - 学术风格 */
-#wemd .callout {
+#linxi .callout {
     margin: 20px 0;
     padding: 16px 20px;
     border: 1px solid #ddd;
@@ -337,7 +337,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
     background: #fafafa;
 }
 
-#wemd .callout-title {
+#linxi .callout-title {
     font-weight: bold;
     margin-bottom: 8px;
     font-size: 14px;
@@ -345,37 +345,37 @@ export const academicPaperTheme = `/* 学术论文风格 */
     color: #000;
 }
 
-#wemd .callout-icon { margin-right: 8px;
+#linxi .callout-icon { margin-right: 8px;
     margin-right: 6px;
 }
 
-#wemd .callout-note { 
+#linxi .callout-note { 
     border-left: 4px solid #666; 
     background: #f5f5f5;
 }
 
-#wemd .callout-tip { 
+#linxi .callout-tip { 
     border-left: 4px solid #555; 
     background: #f5f5f5;
 }
 
-#wemd .callout-important { 
+#linxi .callout-important { 
     border-left: 4px solid #888; 
     background: #f5f5f5;
 }
 
-#wemd .callout-warning { 
+#linxi .callout-warning { 
     border-left: 4px solid #999; 
     background: #f5f5f5;
 }
 
-#wemd .callout-caution { 
+#linxi .callout-caution { 
     border-left: 4px solid #000; 
     background: #f5f5f5;
 }
 
 /* Imageflow CSS */
-#wemd .imageflow-layer1 {
+#linxi .imageflow-layer1 {
   margin-top: 1em;
   margin-bottom: 0.5em;
   /* white-space: normal; */
@@ -384,13 +384,13 @@ export const academicPaperTheme = `/* 学术论文风格 */
   overflow: hidden;
 }
 
-#wemd .imageflow-layer2 {
+#linxi .imageflow-layer2 {
   white-space: nowrap;
   width: 100%;
   overflow-x: scroll;
 }
 
-#wemd .imageflow-layer3 {
+#linxi .imageflow-layer3 {
   display: inline-block;
   word-wrap: break-word;
   white-space: normal;
@@ -400,7 +400,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
   flex-shrink: 0;
 }
 
-#wemd .imageflow-img {
+#linxi .imageflow-img {
   display: block;
   width: 100%;
   height: auto;
@@ -409,7 +409,7 @@ export const academicPaperTheme = `/* 学术论文风格 */
   border-radius: 4px;
 }
 
-#wemd .imageflow-caption {
+#linxi .imageflow-caption {
   text-align: center;
   margin-top: 0px;
   padding-top: 0px;

@@ -30,7 +30,7 @@ interface EditorStore {
   copyAsHtml: () => void;
 }
 
-export const defaultMarkdown = `# 欢迎使用 WeMD
+export const defaultMarkdown = `# 欢迎使用 林希的排版工具
 
 这是一个现代化的 Markdown 编辑器，专为**微信公众号**排版设计。
 
@@ -104,7 +104,7 @@ export const defaultMarkdown = `# 欢迎使用 WeMD
 \`\`\`javascript
 // JavaScript 示例
 function hello() {
-  console.log('Hello, WeMD!');
+  console.log('Hello, 林希!');
   const a = 1;
   const b = 2;
   return a + b;
@@ -120,9 +120,9 @@ $$
 $$
 
 ## 7. 脚注与链接建议
-这里演示脚注的使用：[WeChat Markdown](https://github.com/tenngoxars/WeMD "WeMD 是一款专为公众号设计的编辑器") 可以极大提升排版效率。
+这里演示脚注的使用：[林希的排版工具](https://linxi-typeset.app "林希的排版工具，一款专为公众号设计的 Markdown 排版编辑器") 可以极大提升排版效率。
 
-在 WeMD 中，只需为链接添加“标题”（双引号里的文字），系统就会自动将其转换为文末脚注，这是最符合微信公众号习惯的排法。
+在 林希的排版工具 中，只需为链接添加“标题”（双引号里的文字），系统就会自动将其转换为文末脚注，这是最符合微信公众号习惯的排法。
 
 ## 8. 表格
 | 姓名 | 年龄 | 职业 |
@@ -135,7 +135,7 @@ $$
 ---
 
 ## 9. 图片
-![WeMD：专为微信公众号设计的现代化 Markdown 编辑器](https://img.wemd.app/example.jpg)
+![林希的排版工具：专为微信公众号设计的现代化 Markdown 编辑器](./example.svg)
 
 **开始编辑吧!** 🚀
 `;

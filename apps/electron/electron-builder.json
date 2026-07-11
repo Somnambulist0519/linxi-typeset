@@ -1,6 +1,6 @@
 {
-  "appId": "com.wemd.app",
-  "productName": "WeMD",
+  "appId": "com.linxi.typeset.app",
+  "productName": "林希的排版工具",
   "directories": {
     "output": "release"
   },
@@ -18,7 +18,7 @@
     "icon": "assets/icon.icns"
   },
   "dmg": {
-    "title": "WeMD ${version}",
+    "title": "林希的排版工具 ${version}",
     "backgroundColor": "#ffffff",
     "icon": "assets/icon.icns",
     "contents": [
@@ -54,6 +54,6 @@
     "target": ["AppImage", "deb"],
     "category": "Office",
     "icon": "assets/icon.png",
-    "maintainer": "WeMD Team"
+    "maintainer": "林希的排版工具"
   }
 }

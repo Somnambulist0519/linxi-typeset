@@ -12,8 +12,13 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import type { MutableRefObject } from "react";
+import { useMemo, useState, type MutableRefObject } from "react";
 import type { CustomTheme } from "../../store/themes/builtInThemes";
+import {
+  type ThemeCategory,
+  categoryLabels,
+  categoryOrder,
+} from "../../store/themes/builtInThemes";
 import { ThemeDesigner, type DesignerVariables } from "./ThemeDesigner";
 import { ThemeLivePreview } from "./ThemeLivePreview";
 
@@ -104,6 +109,25 @@ export function ThemePanelView({
   onSave,
   onApply,
 }: ThemePanelViewProps) {
+  const [activeCategory, setActiveCategory] = useState<ThemeCategory | "all">(
+    "all",
+  );
+
+  const filteredBuiltInThemes = useMemo(() => {
+    if (activeCategory === "all") return builtInThemes;
+    return builtInThemes.filter((t) => t.category === activeCategory);
+  }, [builtInThemes, activeCategory]);
+
+  // Count themes per category
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const theme of builtInThemes) {
+      const cat = theme.category ?? "general";
+      counts[cat] = (counts[cat] ?? 0) + 1;
+    }
+    return counts;
+  }, [builtInThemes]);
+
   if (!open) return null;
 
   return (
@@ -141,6 +165,28 @@ export function ThemePanelView({
               }}
             />
 
+            <div className="theme-category-filter">
+              <button
+                className={`category-tab ${activeCategory === "all" ? "active" : ""}`}
+                onClick={() => setActiveCategory("all")}
+              >
+                全部
+                <span className="category-count">{builtInThemes.length}</span>
+              </button>
+              {categoryOrder.map((cat) => (
+                <button
+                  key={cat}
+                  className={`category-tab ${activeCategory === cat ? "active" : ""}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  {categoryLabels[cat]}
+                  <span className="category-count">
+                    {categoryCounts[cat] ?? 0}
+                  </span>
+                </button>
+              ))}
+            </div>
+
             <div className="theme-list-scroll">
               {customThemes.length > 0 && (
                 <div className="theme-group">
@@ -158,8 +204,12 @@ export function ThemePanelView({
               )}
 
               <div className="theme-group">
-                <div className="theme-group-title">内置主题</div>
-                {builtInThemes.map((item) => (
+                <div className="theme-group-title">
+                  {activeCategory === "all"
+                    ? "内置主题"
+                    : `${categoryLabels[activeCategory]}主题`}
+                </div>
+                {filteredBuiltInThemes.map((item) => (
                   <button
                     key={item.id}
                     className={`theme-item ${item.id === selectedThemeId ? "active" : ""}`}
@@ -168,6 +218,9 @@ export function ThemePanelView({
                     {item.name}
                   </button>
                 ))}
+                {filteredBuiltInThemes.length === 0 && (
+                  <div className="theme-empty-hint">暂无该分类主题</div>
+                )}
               </div>
             </div>
           </div>

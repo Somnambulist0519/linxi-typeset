@@ -70,7 +70,7 @@ const lightHighlightStyle = HighlightStyle.define([
   // 链接
   {
     tag: t.link,
-    color: "#07c160",
+    color: "#6366f1",
     fontWeight: "500",
   },
   {

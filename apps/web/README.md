@@ -1,6 +1,6 @@
-# WeMD Web
+# 林希的排版工具 Web
 
-`apps/web` 是 WeMD 的 React + Vite 前端应用，承载 Markdown 编辑、预览、复制到公众号、主题管理、图床设置、历史记录和文件系统模式等核心体验。
+`apps/web` 是 林希的排版工具 的 React + Vite 前端应用，承载 Markdown 编辑、预览、复制到公众号、主题管理、图床设置、历史记录和文件系统模式等核心体验。
 
 ## 目录结构
 
@@ -26,9 +26,9 @@ apps/web/src/
 
 ```bash
 pnpm dev:web
-pnpm --filter @wemd/web lint
-pnpm --filter @wemd/web test
-pnpm --filter @wemd/web build
+pnpm --filter @linxi/web lint
+pnpm --filter @linxi/web test
+pnpm --filter @linxi/web build
 ```
 
 ## 开发注意

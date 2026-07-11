@@ -4,15 +4,15 @@ import { checkForUpdates } from "./updater";
 export function createMenu(getWindow: () => BrowserWindow | null): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     {
-      label: "WeMD",
+      label: "林希的排版工具",
       submenu: [
-        { role: "about", label: "关于 WeMD" },
+        { role: "about", label: "关于 林希的排版工具" },
         { type: "separator" },
-        { role: "hide", label: "隐藏 WeMD" },
+        { role: "hide", label: "隐藏 林希的排版工具" },
         { role: "hideOthers", label: "隐藏其他" },
         { role: "unhide", label: "显示全部" },
         { type: "separator" },
-        { role: "quit", label: "退出 WeMD" },
+        { role: "quit", label: "退出 林希的排版工具" },
       ],
     },
     {
@@ -83,11 +83,11 @@ export function createMenu(getWindow: () => BrowserWindow | null): void {
         { type: "separator" },
         {
           label: "访问官网",
-          click: () => shell.openExternal("https://wemd.app"),
+          click: () => shell.openExternal("https://linxi-typeset.app"),
         },
         {
           label: "GitHub 仓库",
-          click: () => shell.openExternal("https://github.com/tenngoxars/WeMD"),
+          click: () => shell.openExternal("https://github.com/linxi/typeset"),
         },
       ],
     },

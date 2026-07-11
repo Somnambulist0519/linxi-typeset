@@ -6,18 +6,14 @@ import {
   basicTheme,
   customDefaultTheme,
   codeGithubTheme,
-  academicPaperTheme,
   auroraGlassTheme,
   bauhausTheme,
-  cyberpunkNeonTheme,
   knowledgeBaseTheme,
-  luxuryGoldTheme,
   morandiForestTheme,
-  neoBrutalismTheme,
-  receiptTheme,
-  sunsetFilmTheme,
-  templateTheme,
-} from "@wemd/core";
+  ecommerceRedTheme,
+  ecommerceOrangeTheme,
+  lifeFreshTheme,
+} from "@linxi/core";
 
 // 从 ThemeDesigner 导入共享类型（解决类型重复定义问题）
 import type {
@@ -25,6 +21,35 @@ import type {
   HeadingStyle,
 } from "../../components/Theme/ThemeDesigner/types";
 export type { DesignerVariables, HeadingStyle };
+
+/**
+ * 主题分类
+ */
+export type ThemeCategory =
+  | "general"
+  | "ecommerce"
+  | "tech"
+  | "life"
+  | "finance"
+  | "education";
+
+export const categoryLabels: Record<ThemeCategory, string> = {
+  general: "通用",
+  ecommerce: "电商",
+  tech: "科技",
+  life: "生活",
+  finance: "金融",
+  education: "教育",
+};
+
+export const categoryOrder: ThemeCategory[] = [
+  "general",
+  "ecommerce",
+  "tech",
+  "life",
+  "finance",
+  "education",
+];
 
 /**
  * 自定义主题接口
@@ -36,6 +61,8 @@ export interface CustomTheme {
   isBuiltIn: boolean;
   createdAt: string;
   updatedAt: string;
+  /** 主题分类 */
+  category?: ThemeCategory;
   /** 编辑模式：创建时确定，不可更改 */
   editorMode?: "visual" | "css";
   /** 可视化设计器变量，仅 visual 模式存在 */
@@ -52,102 +79,78 @@ export interface ThemeDefinition {
 }
 
 /**
- * 内置主题列表
+ * 内置主题列表（精选 8 套，按排版形态差异化）
  */
 export const builtInThemes: CustomTheme[] = [
   {
     id: "default",
-    name: "默认主题",
+    name: "璞素",
     css: basicTheme + "\n" + customDefaultTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: "academic-paper",
-    name: "学术论文",
-    css: basicTheme + "\n" + academicPaperTheme + "\n" + codeGithubTheme,
-    isBuiltIn: true,
+    category: "general",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
     id: "aurora-glass",
-    name: "极光玻璃",
+    name: "琉光",
     css: basicTheme + "\n" + auroraGlassTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: "bauhaus",
-    name: "包豪斯",
-    css: basicTheme + "\n" + bauhausTheme + "\n" + codeGithubTheme,
-    isBuiltIn: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: "cyberpunk-neon",
-    name: "赛博朋克",
-    css: basicTheme + "\n" + cyberpunkNeonTheme + "\n" + codeGithubTheme,
-    isBuiltIn: true,
+    category: "general",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
     id: "knowledge-base",
-    name: "知识库",
+    name: "文渊",
     css: basicTheme + "\n" + knowledgeBaseTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: "luxury-gold",
-    name: "黑金奢华",
-    css: basicTheme + "\n" + luxuryGoldTheme + "\n" + codeGithubTheme,
-    isBuiltIn: true,
+    category: "general",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
     id: "morandi-forest",
-    name: "莫兰迪森林",
+    name: "栖野",
     css: basicTheme + "\n" + morandiForestTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
+    category: "general",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "neo-brutalism",
-    name: "新粗野主义",
-    css: basicTheme + "\n" + neoBrutalismTheme + "\n" + codeGithubTheme,
+    id: "ecommerce-red",
+    name: "朱阙",
+    css: basicTheme + "\n" + ecommerceRedTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
+    category: "ecommerce",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "receipt",
-    name: "购物小票",
-    css: basicTheme + "\n" + receiptTheme + "\n" + codeGithubTheme,
+    id: "ecommerce-orange",
+    name: "暖檀",
+    css: basicTheme + "\n" + ecommerceOrangeTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
+    category: "ecommerce",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "sunset-film",
-    name: "落日胶片",
-    css: basicTheme + "\n" + sunsetFilmTheme + "\n" + codeGithubTheme,
+    id: "life-fresh",
+    name: "清欢",
+    css: basicTheme + "\n" + lifeFreshTheme,
     isBuiltIn: true,
+    category: "life",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "template",
-    name: "主题模板",
-    css: basicTheme + "\n" + templateTheme + "\n" + codeGithubTheme,
+    id: "bauhaus",
+    name: "原素",
+    css: basicTheme + "\n" + bauhausTheme + "\n" + codeGithubTheme,
     isBuiltIn: true,
+    category: "general",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
@@ -159,7 +162,7 @@ export const builtInThemes: CustomTheme[] = [
 export const defaultThemes: ThemeDefinition[] = [
   {
     id: "default",
-    name: "默认主题",
+    name: "璞素",
     css: basicTheme + "\n" + customDefaultTheme + "\n" + codeGithubTheme,
   },
 ];

@@ -1,10 +1,10 @@
 {
-  "name": "wemd-electron",
+  "name": "linxi-electron",
   "version": "1.2.11",
-  "description": "WeMD - 更优雅的 Markdown 公众号排版工具",
+  "description": "林希的排版工具 - 更优雅的 Markdown 公众号排版工具",
   "main": "dist/main.js",
-  "homepage": "https://wemd.app",
-  "author": "WeMD Team",
+  "homepage": "https://linxi-typeset.app",
+  "author": "林希的排版工具",
   "scripts": {
     "build": "rimraf dist && tsc",
     "test": "rimraf dist && tsc && node --test dist/**/*.test.js",

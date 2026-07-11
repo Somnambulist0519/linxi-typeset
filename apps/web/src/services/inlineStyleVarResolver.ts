@@ -6,30 +6,30 @@ import {
 } from "./cssVarParser";
 
 const DEFAULT_LIGHT_ROOT_VARS: Record<string, string> = {
-  "--ui-bg-page": "#f8f9fa",
+  "--ui-bg-page": "#f7f8fc",
   "--ui-bg-primary": "#ffffff",
-  "--ui-bg-secondary": "#f6f8fb",
-  "--ui-bg-tertiary": "#eef2f6",
-  "--ui-bg-card-muted": "#f1f5f9",
-  "--ui-bg-hover": "#e6f5eb",
+  "--ui-bg-secondary": "#f6f7fb",
+  "--ui-bg-tertiary": "#eef0f6",
+  "--ui-bg-card-muted": "#f1f2f9",
+  "--ui-bg-hover": "#eef0fe",
   "--ui-text-primary": "#0f172a",
   "--ui-text-secondary": "#334155",
   "--ui-text-tertiary": "#64748b",
-  "--ui-border-color": "#e2e8f0",
-  "--ui-border-light": "#e2e8f0",
-  "--ui-accent-primary": "#07c160",
-  "--bg-page": "#f8f9fa",
+  "--ui-border-color": "#e6e8f0",
+  "--ui-border-light": "#e6e8f0",
+  "--ui-accent-primary": "#6366f1",
+  "--bg-page": "#f7f8fc",
   "--bg-primary": "#ffffff",
-  "--bg-secondary": "#f6f8fb",
-  "--bg-tertiary": "#eef2f6",
-  "--bg-card-muted": "#f1f5f9",
-  "--bg-hover": "#e6f5eb",
+  "--bg-secondary": "#f6f7fb",
+  "--bg-tertiary": "#eef0f6",
+  "--bg-card-muted": "#f1f2f9",
+  "--bg-hover": "#eef0fe",
   "--text-primary": "#0f172a",
   "--text-secondary": "#334155",
   "--text-tertiary": "#64748b",
-  "--border-light": "#e2e8f0",
-  "--border-color": "#e2e8f0",
-  "--accent-primary": "#07c160",
+  "--border-light": "#e6e8f0",
+  "--border-color": "#e6e8f0",
+  "--accent-primary": "#6366f1",
 };
 
 let cachedLightRootVars: Map<string, string> | null = null;
@@ -373,9 +373,9 @@ export const resolveInlineStyleVariablesForCopy = (html: string): string => {
   const lightRootVars = applyLightRootVars(host);
   host.innerHTML = html;
 
-  // 临时移除 id="wemd"，阻断预览区暗色 <style> 通过 #wemd 选择器匹配到离屏容器
-  const wemdRoot = host.querySelector<HTMLElement>("#wemd");
-  if (wemdRoot) wemdRoot.removeAttribute("id");
+  // 临时移除 id="linxi"，阻断预览区暗色 <style> 通过 #linxi 选择器匹配到离屏容器
+  const linxiRoot = host.querySelector<HTMLElement>("#linxi");
+  if (linxiRoot) linxiRoot.removeAttribute("id");
 
   document.body.appendChild(host);
 
@@ -388,7 +388,7 @@ export const resolveInlineStyleVariablesForCopy = (html: string): string => {
     );
 
     // 恢复 id，后续 normalizeCopyContainer 需要它
-    if (wemdRoot) wemdRoot.setAttribute("id", "wemd");
+    if (linxiRoot) linxiRoot.setAttribute("id", "linxi");
     return host.innerHTML;
   } finally {
     document.body.removeChild(host);

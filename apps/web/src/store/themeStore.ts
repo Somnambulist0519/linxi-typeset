@@ -5,12 +5,12 @@ import {
   type CustomTheme,
   type DesignerVariables,
 } from "./themes/builtInThemes";
-import { convertCssToWeChatDarkMode } from "@wemd/core";
+import { convertCssToWeChatDarkMode } from "@linxi/core";
 import { generateCSS } from "../components/Theme/ThemeDesigner/generateCSS";
 
 // 深色模式 CSS 转换缓存
 const darkCssCache = new Map<string, string>();
-const DARK_MARK = "/* wemd-wechat-dark-converted */";
+const DARK_MARK = "/* linxi-wechat-dark-converted */";
 
 const hashCss = (css: string): string => {
   let hash = 0;
@@ -26,8 +26,8 @@ const buildDarkCacheKey = (themeId: string, css: string) =>
 const clearDarkCssCache = () => darkCssCache.clear();
 
 // localStorage 键名
-const CUSTOM_THEMES_KEY = "wemd-custom-themes";
-const SELECTED_THEME_KEY = "wemd-selected-theme";
+const CUSTOM_THEMES_KEY = "linxi-custom-themes";
+const SELECTED_THEME_KEY = "linxi-selected-theme";
 
 const getBrowserStorage = (): Storage | null => {
   if (typeof window === "undefined") {
@@ -179,7 +179,7 @@ interface ThemeStore {
 
 export const useThemeStore = create<ThemeStore>((set, get) => ({
   themeId: initialSelectedTheme?.id ?? "default",
-  themeName: initialSelectedTheme?.name ?? "默认主题",
+  themeName: initialSelectedTheme?.name ?? "璞素",
   customCSS: "",
   customThemes: loadCustomThemes(),
 
@@ -319,10 +319,10 @@ export const useThemeStore = create<ThemeStore>((set, get) => ({
     if (state.themeId === id) {
       set({
         themeId: "default",
-        themeName: "默认主题",
+        themeName: "璞素",
         customCSS: "",
       });
-      saveSelectedTheme("default", "默认主题");
+      saveSelectedTheme("default", "璞素");
     }
   },
 

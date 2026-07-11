@@ -1,6 +1,6 @@
-# WeMD Electron
+# 林希的排版工具 Electron
 
-`apps/electron` 是 WeMD 桌面端外壳，复用 Web 端构建产物，并提供窗口、菜单、文件系统、剪贴板、工作区监听和更新检查等桌面能力。
+`apps/electron` 是 林希的排版工具 桌面端外壳，复用 Web 端构建产物，并提供窗口、菜单、文件系统、剪贴板、工作区监听和更新检查等桌面能力。
 
 ## 目录结构
 
@@ -27,16 +27,16 @@ apps/electron/
 
 ```bash
 pnpm dev:desktop
-pnpm --filter wemd-electron test
-pnpm --filter wemd-electron build
+pnpm --filter linxi-electron test
+pnpm --filter linxi-electron build
 ```
 
 平台打包命令：
 
 ```bash
-pnpm --filter wemd-electron run build:mac
-pnpm --filter wemd-electron run build:win
-pnpm --filter wemd-electron run build:linux
+pnpm --filter linxi-electron run build:mac
+pnpm --filter linxi-electron run build:win
+pnpm --filter linxi-electron run build:linux
 ```
 
 ## 发布产物

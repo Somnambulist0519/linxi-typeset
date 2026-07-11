@@ -58,7 +58,7 @@
 
 .update-modal-version {
   font-size: 16px;
-  color: #07c160;
+  color: #6366f1;
   font-weight: 500;
   margin: 0 0 8px;
 }
@@ -99,14 +99,14 @@
 }
 
 .update-modal-btn.primary {
-  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
   border: none;
   color: #fff;
 }
 
 .update-modal-btn.primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(7, 193, 96, 0.4);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
 }
 
 @keyframes fadeIn {
@@ -138,7 +138,7 @@
   gap: 4px;
   background: none;
   border: none;
-  color: #07c160;
+  color: #6366f1;
   font-size: 13px;
   cursor: pointer;
   padding: 8px 12px;

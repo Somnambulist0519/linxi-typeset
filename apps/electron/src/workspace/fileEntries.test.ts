@@ -6,7 +6,7 @@ import * as path from "path";
 import { getUniqueFilePath, scanWorkspace } from "./fileEntries";
 
 const makeTempWorkspace = () =>
-  fs.mkdtempSync(path.join(os.tmpdir(), "wemd-electron-"));
+  fs.mkdtempSync(path.join(os.tmpdir(), "linxi-electron-"));
 
 test("扫描工作区时只列出非隐藏目录与 Markdown 文件", () => {
   const workspace = makeTempWorkspace();

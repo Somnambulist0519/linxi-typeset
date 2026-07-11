@@ -42,10 +42,10 @@ jobs:
         run: pnpm --filter @wemd/core test -- --run
 
       - name: Lint web
-        run: pnpm --filter @wemd/web lint
+        run: pnpm --filter @linxi/web lint
 
       - name: Test web
-        run: pnpm --filter @wemd/web test -- --run
+        run: pnpm --filter @linxi/web test -- --run
 
       - name: Build web
-        run: pnpm --filter @wemd/web build
+        run: pnpm --filter @linxi/web build

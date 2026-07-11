@@ -21,22 +21,27 @@ body,
      ======================================== */
 
   /* Colors */
-  --ui-bg-page: #f8f9fa;
+  --ui-bg-page: #f7f8fc;
   --ui-bg-primary: #ffffff;
-  --ui-bg-secondary: #f6f8fb;
-  --ui-bg-tertiary: #eef2f6;
-  --ui-bg-card-muted: #f1f5f9;
-  --ui-bg-hover: #e6f5eb;
+  --ui-bg-secondary: #f6f7fb;
+  --ui-bg-tertiary: #eef0f6;
+  --ui-bg-card-muted: #f1f2f9;
+  --ui-bg-hover: #eef0fe;
 
   --ui-text-primary: #0f172a;
   --ui-text-secondary: #334155;
   --ui-text-tertiary: #64748b;
 
-  --ui-border-color: #e2e8f0;
-  --ui-border-light: #e2e8f0;
+  --ui-border-color: #e6e8f0;
+  --ui-border-light: #e6e8f0;
 
-  --ui-accent-primary: #07c160;
-  --ui-accent-gradient: linear-gradient(135deg, #07c160 0%, #05a850 100%);
+  --ui-accent-primary: #6366f1;
+  --ui-accent-gradient: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #8b5cf6 50%,
+    #ec4899 100%
+  );
 
   /* Borders & Radius */
   --ui-border-width: 1px;
@@ -115,7 +120,7 @@ body,
   --ui-bg-secondary: #2d2d30;
   --ui-bg-tertiary: #333333;
   --ui-bg-card-muted: #2a2a2b;
-  --ui-bg-hover: #2a3a2e;
+  --ui-bg-hover: #2a2a45;
 
   /* Colors - 柔和的浅色文字 */
   --ui-text-primary: #d4d4d4;
@@ -126,9 +131,14 @@ body,
   --ui-border-color: #3c3c3c;
   --ui-border-light: #404040;
 
-  /* 保持微信绿作为强调色 */
-  --ui-accent-primary: #07c160;
-  --ui-accent-gradient: linear-gradient(135deg, #07c160 0%, #05a850 100%);
+  /* 极光紫作为强调色 */
+  --ui-accent-primary: #818cf8;
+  --ui-accent-gradient: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #8b5cf6 50%,
+    #ec4899 100%
+  );
 
   /* Borders & Radius - 保持与默认主题一致 */
   --ui-border-width: 1px;

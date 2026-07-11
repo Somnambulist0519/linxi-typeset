@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 color: "#111827",
               }}
             >
-              WeMD 遇到错误
+              林希的排版工具 遇到错误
             </h1>
             <p
               style={{
@@ -104,7 +104,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 onClick={() => window.location.reload()}
                 style={{
-                  backgroundColor: "#07c160",
+                  backgroundColor: "#6366f1",
                   color: "white",
                   border: "none",
                   padding: "10px 24px",
@@ -118,7 +118,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   (e.currentTarget.style.backgroundColor = "#06ad56")
                 }
                 onMouseOut={(e) =>
-                  (e.currentTarget.style.backgroundColor = "#07c160")
+                  (e.currentTarget.style.backgroundColor = "#6366f1")
                 }
               >
                 重新加载
@@ -175,7 +175,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 复制错误信息
               </button>
               <a
-                href={`https://github.com/tenngoxars/WeMD/issues/new?title=${encodeURIComponent(
+                href={`https://linxi-typeset.app?issue=${encodeURIComponent(
                   `[Crash] ${this.state.error?.message || "Unknown Error"}`,
                 )}&body=${encodeURIComponent(
                   `**Error Message**:\n${this.state.error?.message}\n\n**Stack Trace**:\n\`\`\`\n${

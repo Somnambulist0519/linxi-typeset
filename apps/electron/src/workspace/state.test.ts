@@ -4,7 +4,7 @@ import * as path from "path";
 import { isPathInsideWorkspace, setWorkspaceDir } from "./state";
 
 test("工作区路径校验允许根目录与子路径", () => {
-  const workspace = path.resolve("/tmp/wemd-workspace");
+  const workspace = path.resolve("/tmp/linxi-workspace");
   setWorkspaceDir(workspace);
 
   assert.equal(isPathInsideWorkspace(workspace), true);
@@ -16,15 +16,15 @@ test("工作区路径校验允许根目录与子路径", () => {
 });
 
 test("工作区路径校验拒绝相邻目录前缀碰撞", () => {
-  const workspace = path.resolve("/tmp/wemd-workspace");
+  const workspace = path.resolve("/tmp/linxi-workspace");
   setWorkspaceDir(workspace);
 
   assert.equal(
-    isPathInsideWorkspace(path.resolve("/tmp/wemd-workspace-evil/a.md")),
+    isPathInsideWorkspace(path.resolve("/tmp/linxi-workspace-evil/a.md")),
     false,
   );
   assert.equal(
-    isPathInsideWorkspace(path.resolve("/tmp/wemd-workspace2/a.md")),
+    isPathInsideWorkspace(path.resolve("/tmp/linxi-workspace2/a.md")),
     false,
   );
 });
@@ -33,7 +33,7 @@ test("工作区未设置时拒绝任何路径", () => {
   setWorkspaceDir(null);
 
   assert.equal(
-    isPathInsideWorkspace(path.resolve("/tmp/wemd-workspace/a.md")),
+    isPathInsideWorkspace(path.resolve("/tmp/linxi-workspace/a.md")),
     false,
   );
 });
